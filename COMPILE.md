@@ -7,13 +7,14 @@ builds a Release executable for Windows x64 on pushes to `master`, pull requests
 and manual runs. Each successful build uploads the executable, a portable ZIP,
 license notices, and SHA-256 checksums as a downloadable artifact.
 
-Pushing a version tag such as `v2.1.1` also publishes these files in GitHub
+Pushing a version tag such as `v2.2.0` also publishes these files in GitHub
 Releases. The tag must match `w-image-viewer/src/resources/version.h` and the
-version in `vcpkg.json`. Update both files before tagging a new version:
+version in `vcpkg.json`. Set `WIV_VERSION_IS_PRERELEASE` to `0` for stable
+releases and `1` for betas. Update both files before tagging a new version.
 
 ```powershell
-git tag v2.1.1
-git push origin v2.1.1
+git tag v2.2.0
+git push origin v2.2.0
 ```
 
 Beta tags such as `v2.2.0-beta.1` must match `WIV_VERSION_STRING` in the version
@@ -71,7 +72,7 @@ Fixtures and pixel references are committed. `tests/generate_fixtures.py`
 regenerates the independent references with Pillow 12.3.0; Pillow is not a
 runtime dependency of the viewer or test executable.
 
-Beta.2 also tests configuration persistence, disabled EXIF/camera transforms,
+The suite also tests configuration persistence, disabled EXIF/camera transforms,
 original synthetic DNG full-image/JPEG-preview fixtures, monitor-based alignment,
 and real Win32 fullscreen/placement round trips. `tests/generate_raw_fixtures.py`
 regenerates the DNG files with the Python standard library.

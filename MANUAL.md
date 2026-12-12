@@ -73,7 +73,7 @@ Alignment follows monitor changes and display rotation, not ordinary window resi
 
 ### Scale
 
-Fit already enlarges small images as well as shrinking large ones. Ctrl+1 selects original size; Ctrl+0 returns to Fit. Beta.2 does not change this scaling policy.
+Fit enlarges small images and shrinks large ones to fit the window. Ctrl+1 selects original size and Ctrl+0 returns to Fit.
 
 `Profiles:`  
 - The left input field is for the lower bound of the scale factor range, and right input field is for the upper bound of the scale factor range. The range is right-open "[a, b)". After that you can click on `Add profile` to add it to the list of profiles, or `Edit profile` to edit currently selected profile (you can't edit the default profile `0.000000, 0.000000`).

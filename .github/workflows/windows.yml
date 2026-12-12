@@ -188,13 +188,19 @@ jobs:
 
           Download **w-image-viewer.exe** to run the application, or extract the portable ZIP to include the manual and license notices.
 
-          This beta adds all eight EXIF orientations, mouse-activated previous/next buttons, JPEG XL decoding, and AVIF decoding. Mixed-format folder navigation is preserved. The existing renderer targets SDR still images; AVIF output is currently 8-bit and animated formats display a still frame.
+          ### What's new
 
-          Beta.2 adds **Maximize when opening a file**, fixes fullscreen to occupy exactly one monitor and restore normal/maximized placement, and adds **Apply EXIF/camera orientation** plus optional **Align long edge with the monitor**. Browsing preserves window state, and existing Fit upscaling is unchanged. Settings reload the current image safely; use **Write changes** to persist preferences.
+          - Open JPEG XL and AVIF still images. Browse supported formats together in filename order.
+          - Move the pointer to reveal previous and next buttons. They fade after two seconds of inactivity and stay visible while hovered.
+          - Apply all eight EXIF orientations automatically, or turn off camera orientation and optionally align the long edge of each image with the monitor.
+          - Open files maximized by default. Disable **Maximize when opening a file** in Settings to use your saved dimensions. Browsing preserves the window state.
+          - Use fullscreen on one monitor and return to your previous window placement when you exit.
 
-          Beta.3 fixes six issues found while reviewing both earlier betas: partial image/settings commits after graphics allocation failure, incorrect identity for case-sensitive sibling filenames, a fixed-size deletion buffer overflow with long paths, overlapping image-open completion, use of the display transfer curve during source-image resampling, and stretched transparency tiles after rotation. Regression coverage includes software-rendered graphics upload failures and pixel readback of the production transparency shader.
+          This version also improves recovery after failed image loads, file selection in case-sensitive folders, long-path handling, color accuracy during scaling, and the transparency grid after rotation. Select **Write changes** to save preferences.
 
-          Fullscreen geometry and normal/maximized restoration are tested on the available display. Physical dual-monitor and mixed-DPI validation remains outstanding. Long-path deletion no longer overflows a fixed buffer; this does not extend the Windows Shell's recycling capabilities.
+          ### Compatibility
+
+          The viewer displays SDR still images. AVIF decodes to 8-bit RGB(A) and animated JPEG XL files display their first complete frame. Windows Shell limitations still apply to recycling long paths. Fullscreen placement has been tested on one display. Physical dual-monitor and mixed-DPI setups remain unverified.
 
           Requires Windows x64 with DirectX 11 support and the [Microsoft Visual C++ x64 Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) (including the OpenMP runtime).
 

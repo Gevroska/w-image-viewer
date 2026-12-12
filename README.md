@@ -28,31 +28,25 @@ with each release.
 Builds of the latest source are also available as downloadable artifacts in
 [GitHub Actions](https://github.com/Gevroska/w-image-viewer/actions/workflows/windows.yml).
 
-## 2.2.0 beta
+## What's new in 2.2.0
 
-[2.2.0-beta.3](https://github.com/Gevroska/w-image-viewer/releases/tag/v2.2.0-beta.3)
-adds all eight EXIF orientations, JPEG XL and AVIF decoding, and previous/next
-buttons at the sides of the viewer. Moving the mouse reveals the buttons;
-they fade after two seconds of inactivity and stay visible while hovered.
-Folder navigation includes all supported image formats in filename order.
+- Open JPEG XL and AVIF images alongside other supported formats in filename order.
+- Move the mouse to reveal the previous and next buttons. They fade after two
+  seconds of inactivity and stay visible while the pointer is over a button.
+- Apply all eight EXIF orientations automatically. If you disable camera
+  orientation, you can align the long edge of each image with the monitor.
+- Open files in a maximized window by default. You can turn this off in Settings.
+  Browsing keeps the current window size. Fullscreen uses one monitor and
+  restores the previous window placement when you exit.
 
-Beta.2 adds configurable maximization on explicit file opens, fixes fullscreen
-to use one monitor and restore window placement, and adds EXIF/camera orientation
-control with optional long-edge alignment to the monitor. Manual rotation takes
-priority over automatic alignment for the current image. Existing Fit upscaling
-and original-size controls are preserved.
+This release also improves recovery from failed image loads, file selection in
+case-sensitive folders, long-path handling, color accuracy when scaling images,
+and the transparency grid after rotation.
 
-Beta.3 fixes image/settings rollback after graphics allocation failures, file
-identity in case-sensitive folders, long-path deletion buffer handling, and
-overlapping image-open completion. It also corrects color-managed resampling
-and the transparency checkerboard after rotation.
+The viewer displays SDR still images. AVIF decodes to 8-bit RGB(A) and animated
+JPEG XL files display their first complete frame.
 
-The beta is published as a prerelease; 2.1.1 remains the latest stable release.
-The renderer supports SDR still images. AVIF currently decodes to 8-bit RGB(A).
-JPEG XL animations show their first complete frame; animation playback and HDR
-output are not part of this beta.
-
-## 
+## Documentation
 
 [User manual](MANUAL.md)  
 [Compilation](COMPILE.md)

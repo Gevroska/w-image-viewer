@@ -15,7 +15,9 @@ if ($actualVersion -cne ($Version -split '-')[0]) { throw "Executable version $a
 if ($fileVersion.ProductVersion -cne $Version -or $fileVersion.FileVersion -cne $Version) {
     throw 'Executable string versions do not match the release version.'
 }
-if ($Version.Contains('-beta.') -and -not $fileVersion.IsPreRelease) { throw 'Missing Windows prerelease flag.' }
+if ($fileVersion.IsPreRelease -ne $Version.Contains('-beta.')) {
+    throw 'Windows prerelease flag does not match the release version.'
+}
 
 New-Item -ItemType Directory -Force artifacts, package | Out-Null
 Copy-Item $exe.FullName artifacts/w-image-viewer.exe
